@@ -16,6 +16,7 @@ export default function Leadership(){
         <div className="style-card">
           <div className="kicker">Executive Members</div>
           <ul style={{marginTop:'.6rem',color:'rgba(10,30,20,0.75)'}}>
+            <li>Dr. Thirthankar C Patnaik</li>
             <li>Dr. Pabitra Kumar Jena</li>
             <li>Dr. Shahnawaz Ahmed</li>
             <li>Dr. Aswathy Rachel Varughese</li>
