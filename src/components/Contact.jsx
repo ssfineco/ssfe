@@ -1,27 +1,102 @@
 import React from 'react';
 
+const MailIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+    <path d="M3 6l9 7 9-7"/>
+  </svg>
+);
+
+const PinIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 22s-7-7.2-7-12a7 7 0 1 1 14 0c0 4.8-7 12-7 12z"/>
+    <circle cx="12" cy="10" r="2.5"/>
+  </svg>
+);
+
 export default function Contact(){
   return (
-    <section id="contact" className="container" style={{padding:'3rem 1rem'}}>
-      <h2 className="section-title">Contact</h2>
-      <p className="small">For membership, events or research collaborations, contact us at:</p>
-
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem',marginTop:'1rem'}}>
-        <div>
-          <div style={{fontWeight:700,color:'var(--leaf-700)'}}>info@ssfe.org</div>
-          <div style={{marginTop:8}}><strong>Address</strong>: Startup Garage, IIT Bhubaneswar Research and Entrepreneurship Park, C/O IIT Bhubaneswar, Samantapuri, Bhubaneswar, Odisha 751013</div>
+    <section id="contact" className="section">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow">Contact</div>
+            <h2 className="section-title">Let's start a conversation.</h2>
+          </div>
+          <p className="section-lede">
+            For membership, events, media or research collaborations — our team
+            usually responds within a few business days.
+          </p>
         </div>
 
-        <form onSubmit={(e)=>{ e.preventDefault(); alert('Thanks — we will get back to you'); }} style={{background:'var(--ivory)',padding:'1rem',borderRadius:8}}>
-          <input placeholder="Full name" required style={{width:'100%',padding:8,borderRadius:6,border:'1px solid rgba(10,30,20,0.06)'}} />
-          <input placeholder="Email" required type="email" style={{width:'100%',padding:8,borderRadius:6,border:'1px solid rgba(10,30,20,0.06)',marginTop:8}} />
-          <textarea placeholder="Message" rows="4" style={{width:'100%',padding:8,borderRadius:6,border:'1px solid rgba(10,30,20,0.06)',marginTop:8}} />
-          <div style={{marginTop:8,display:'flex',gap:8}}>
-            <button className="cta-btn" type="submit">Send</button>
-            <button type="reset" style={{padding:'.5rem 1rem',borderRadius:999,border:'1px solid rgba(10,30,20,0.06)',background:'transparent'}}>Reset</button>
+        <div
+          style={{
+            display:'grid',
+            gridTemplateColumns:'1fr 1.1fr',
+            gap:'clamp(1.5rem, 4vw, 3rem)',
+            alignItems:'start'
+          }}
+          className="contact-grid"
+        >
+          <div className="contact-info reveal reveal-delay-1">
+            <div className="contact-item">
+              <div className="contact-icon"><MailIcon /></div>
+              <div>
+                <strong>General enquiries</strong>
+                <a href="mailto:ssfineco@gmail.com">ssfineco@gmail.com</a>
+              </div>
+            </div>
+
+            <div className="contact-item">
+              <div className="contact-icon"><MailIcon /></div>
+              <div>
+                <strong>Secretary</strong>
+                <a href="mailto:secretary@ssfineco.com">secretary@ssfineco.com</a>
+              </div>
+            </div>
+
+            <div className="contact-item">
+              <div className="contact-icon"><PinIcon /></div>
+              <div>
+                <strong>Registered address</strong>
+                <div style={{color:'var(--ink-70)', fontSize:'.95rem', lineHeight:1.6}}>
+                  Startup Garage, IIT Bhubaneswar Research and<br />
+                  Entrepreneurship Park, C/O IIT Bhubaneswar,<br />
+                  Samantapuri, Bhubaneswar, Odisha 751013
+                </div>
+              </div>
+            </div>
           </div>
-        </form>
+
+          <form
+            className="form reveal reveal-delay-2"
+            onSubmit={(e)=>{ e.preventDefault(); alert('Thanks — we will get back to you.'); }}
+          >
+            <input placeholder="Full name" required aria-label="Full name" />
+            <input placeholder="Email" required type="email" aria-label="Email" />
+            <textarea placeholder="Your message" rows="5" aria-label="Message" />
+            <div className="form-row">
+              <button className="btn btn-primary" type="submit">
+                <span>Send message</span>
+                <span className="btn-arrow" aria-hidden="true"></span>
+              </button>
+              <button
+                type="reset"
+                className="btn btn-ghost"
+                style={{padding:'.85rem 1.2rem'}}
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
+
+      <style>{`
+        @media (max-width: 820px){
+          .contact-grid{ grid-template-columns: 1fr !important }
+        }
+      `}</style>
     </section>
   );
 }

@@ -3,18 +3,57 @@ import PriceCard from './PriceCard';
 
 export default function Membership(){
   return (
-    <section id="membership" className="container" style={{padding:'3rem 1rem'}}>
-      <h2 className="section-title">Membership</h2>
-      <p className="small"><strong>Membership applications are currently closed.</strong> Indicative prices shown (INR for Indians; USD for foreign nationals).</p>
+    <section id="membership" className="section">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow">Membership</div>
+            <h2 className="section-title">Join a community shaping sustainable finance.</h2>
+          </div>
+          <p className="section-lede">
+            Membership applications are currently closed. Indicative annual fees are shown
+            below (INR for Indian nationals · USD for international members).
+          </p>
+        </div>
 
-      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(220px,1fr))',gap:'1rem',marginTop:'1rem'}}>
-        <PriceCard title="Associate (individual)" inr="INR 3,500" usd="USD 45" />
-        <PriceCard title="Professional" inr="INR 9,000" usd="USD 110" />
-        <PriceCard title="Corporate" inr="INR 36,000" usd="USD 450" />
-      </div>
+        <div className="grid-3 reveal reveal-delay-1">
+          <PriceCard title="Associate (individual)" inr="INR 3,500" usd="USD 45" />
+          <PriceCard title="Professional" inr="INR 9,000" usd="USD 110" />
+          <PriceCard title="Corporate" inr="INR 36,000" usd="USD 450" />
+        </div>
 
-      <div style={{marginTop:'1rem', padding:'1rem', border:'1px dashed rgba(10,30,20,0.06)', borderRadius:8}}>
-        Membership opening: <strong>To be announced</strong>
+        <div
+          className="reveal reveal-delay-2"
+          style={{
+            marginTop: '2rem',
+            padding: '1.1rem 1.4rem',
+            borderRadius: 14,
+            border: '1px dashed var(--hairline-strong)',
+            background: 'var(--mist)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '.75rem',
+            flexWrap: 'wrap',
+            color: 'var(--ink-70)',
+            fontSize: '.95rem'
+          }}
+        >
+          <span
+            style={{
+              fontSize: '.72rem',
+              textTransform: 'uppercase',
+              letterSpacing: '.16em',
+              color: 'var(--leaf-700)',
+              fontWeight: 600,
+              padding: '.3rem .65rem',
+              border: '1px solid var(--leaf-300)',
+              borderRadius: 999
+            }}
+          >
+            Status
+          </span>
+          Membership opening — <strong style={{color:'var(--deep-ink)'}}>to be announced.</strong>
+        </div>
       </div>
     </section>
   );

@@ -3,25 +3,36 @@ import Person from './Person';
 
 export default function Leadership(){
   return (
-    <section id="leadership" className="container" style={{padding:'3rem 1rem'}}>
-      <h2 className="section-title">Leadership</h2>
-      <p className="small">Office bearers as on official letterhead.</p>
+    <section id="leadership" className="section section--alt">
+      <div className="container">
+        <div className="section-head reveal">
+          <div>
+            <div className="eyebrow">Leadership</div>
+            <h2 className="section-title">Office bearers &amp; executive members.</h2>
+          </div>
+          <p className="section-lede">
+            A diverse council of researchers, policy advisors and practitioners steering the
+            society's work across research, education and public engagement.
+          </p>
+        </div>
 
-      <div className="style-grid" style={{marginTop:'1rem'}}>
-        <Person name="Prof Bhagirath Panda" role="President"/>
-        <Person name="Dr. Purna Chandra Parida" role="Vice President"/>
-        <Person name="Dr. Naresh Chandra Sahu" role="Secretary"/>
-        <Person name="Dr. Avishek Bhandari" role="Joint Secretary"/>
-        <Person name="Dr. Sayel Basel" role="Treasurer"/>
-        <div className="style-card">
-          <div className="kicker">Executive Members</div>
-          <ul style={{marginTop:'.6rem',color:'rgba(10,30,20,0.75)'}}>
-            <li>Dr. Thirthankar C Patnaik</li>
-            <li>Dr. Pabitra Kumar Jena</li>
-            <li>Dr. Shahnawaz Ahmed</li>
-            <li>Dr. Aswathy Rachel Varughese</li>
-            <li>Dr. Renbini Kikon</li>
-          </ul>
+        <div className="grid-auto">
+          <div className="reveal reveal-delay-1"><Person name="Prof. Bhagirath Panda" role="President"/></div>
+          <div className="reveal reveal-delay-1"><Person name="Dr. Purna Chandra Parida" role="Vice President"/></div>
+          <div className="reveal reveal-delay-2"><Person name="Dr. Naresh Chandra Sahu" role="Secretary"/></div>
+          <div className="reveal reveal-delay-2"><Person name="Dr. Avishek Bhandari" role="Joint Secretary"/></div>
+          <div className="reveal reveal-delay-3"><Person name="Dr. Sayel Basel" role="Treasurer"/></div>
+
+          <article className="card reveal reveal-delay-3">
+            <div className="card-kicker">Executive Members</div>
+            <ul style={{marginTop:'.7rem', paddingLeft:'1.05rem', color:'var(--ink-70)', fontSize:'.92rem', lineHeight:1.85}}>
+              <li>Dr. Tirthankar Patnaik</li>
+              <li>Dr. Pabitra Kumar Jena</li>
+              <li>Dr. Shahnawaz Ahmed</li>
+              <li>Dr. Aswathy Rachel Varughese</li>
+              <li>Dr. Renbeni Kikon</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
