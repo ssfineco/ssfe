@@ -33,7 +33,7 @@ const ROUTES = {
 
 function LandingBody(){
   return (
-    <main>
+    <main id="main-content">
       <ConferenceStrip />
       <Hero />
       <About />
@@ -47,7 +47,7 @@ function LandingBody(){
 
 function IcsfBody(){
   return (
-    <main>
+    <main id="main-content">
       <ConferenceICSF />
     </main>
   );
@@ -55,7 +55,7 @@ function IcsfBody(){
 
 function LegalBody({ Component }){
   return (
-    <main>
+    <main id="main-content">
       <Component />
     </main>
   );
@@ -88,6 +88,19 @@ export default function App(){
     document.body.style.overflow = shouldLock ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen, icsfLoading]);
+
+  // Auto-close the mobile drawer when crossing back to desktop
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia('(min-width: 821px)');
+    const onChange = (e) => { if (e.matches) setMenuOpen(false); };
+    if (mql.addEventListener) mql.addEventListener('change', onChange);
+    else mql.addListener(onChange);
+    return () => {
+      if (mql.removeEventListener) mql.removeEventListener('change', onChange);
+      else mql.removeListener(onChange);
+    };
+  }, []);
 
   useEffect(() => {
     const onClick = (e) => {
@@ -133,7 +146,7 @@ export default function App(){
     body = <LegalBody Component={Comp} />;
   } else {
     body = (
-      <main>
+      <main id="main-content">
         <NotFound />
       </main>
     );

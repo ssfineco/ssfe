@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 
 // Global open API — any component can dispatch `window.dispatchEvent(new CustomEvent('ssfe:open-pdf'))`
 // to open the brochure viewer. This avoids prop-drilling.
@@ -42,24 +42,40 @@ const BookIcon = () => (
 
 export default function PdfViewer(){
   const [open, setOpen] = useState(false);
+  const closeBtnRef = useRef(null);
+  const prevFocusRef = useRef(null);
 
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      prevFocusRef.current = document.activeElement;
+      setOpen(true);
+    };
     window.addEventListener('ssfe:open-pdf', onOpen);
     return () => window.removeEventListener('ssfe:open-pdf', onOpen);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      // Restore focus to whatever triggered the open
+      if (prevFocusRef.current && prevFocusRef.current.focus) {
+        prevFocusRef.current.focus({ preventScroll: true });
+      }
+      return;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     window.addEventListener('keydown', onKey);
+    // Focus the close button so keyboard users can immediately dismiss
+    const focusTimer = setTimeout(() => {
+      if (closeBtnRef.current) closeBtnRef.current.focus({ preventScroll: true });
+    }, 260);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKey);
+      clearTimeout(focusTimer);
     };
   }, [open, close]);
 
@@ -69,6 +85,7 @@ export default function PdfViewer(){
       role="dialog"
       aria-modal="true"
       aria-label="ICSF 2026 Conference Brochure"
+      aria-hidden={!open}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
     >
       <div className="pdf-shell">
@@ -100,7 +117,7 @@ export default function PdfViewer(){
               <DownloadIcon />
               <span className="label">Download</span>
             </a>
-            <button className="pdf-close" onClick={close} aria-label="Close brochure">
+            <button ref={closeBtnRef} className="pdf-close" onClick={close} aria-label="Close brochure" type="button">
               <CloseIcon />
             </button>
           </div>
