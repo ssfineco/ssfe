@@ -1,5 +1,6 @@
 import React from 'react';
 import { openPdfViewer } from './PdfViewer';
+import { InvitationShowcase, InvitationEdgeTab, InvitationViewer, openInvitation } from './InvitationGallery';
 
 const CONFERENCE_URL = 'https://conference.iitbbs.ac.in/icsf/';
 const IITBBS_URL = 'https://www.iitbbs.ac.in/index.php/international-conference-on-sustainable-finance/';
@@ -12,13 +13,30 @@ const THEMES = [
   'Institutions, Governance & Development',
 ];
 
-// Conference dates (placeholder where official deadlines are not yet published).
-const IMPORTANT_DATES = [
-  { label: 'Paper submission',       date: 'To be announced', desc: 'Full-length paper deadline via the conference portal.' },
-  { label: 'Notification',           date: 'To be announced', desc: 'Authors are notified of review decisions.' },
-  { label: 'Early registration',     date: 'To be announced', desc: 'Discounted registration closes.' },
-  { label: 'Conference',             date: '04 – 06 Dec 2026', desc: 'Three days of keynotes, panels and workshops at IIT Bhubaneswar.', major: true },
+// Programme at a glance (from the official invitation, November 2026).
+const PROGRAMME = [
+  { label: 'Inaugural ceremony',  date: '04 Dec 2026',      desc: 'Opening of ICSF 2026. Chief Guest: Dr. Michael Debabrata Patra, Former Deputy Governor, RBI.', major: true },
+  { label: 'Conference sessions', date: '04 – 06 Dec 2026', desc: 'Keynotes, paper presentations, panel discussions and workshops at IIT Bhubaneswar.' },
+  { label: 'Valedictory session', date: '06 Dec 2026',      desc: 'Chief Guest: Prof. Bhagirathi Panda. Best Paper Awards, certificates of appreciation and vote of thanks.', major: true },
 ];
+
+// Guests confirmed in the official invitation.
+const INAUGURAL = [
+  { role: 'Chief Patron',    name: 'Prof. Shreepad Karmalkar',   affil: 'Director, IIT Bhubaneswar',                           img: 'karmalkar', lead: true },
+  { role: 'Chief Guest',     name: 'Dr. Michael Debabrata Patra', affil: 'Former Deputy Governor, Reserve Bank of India',        img: 'patra', lead: true },
+  { role: 'Guest of Honour', name: 'Prof. Binayak Rath',         affil: 'Former Vice Chancellor, Utkal University',            img: 'binayak-rath' },
+  { role: 'Guest of Honour', name: 'Prof. Kulbhushan Balooni',   affil: 'Vice Chancellor, Birla Global University',            img: 'balooni' },
+  { role: 'Keynote Speaker', name: 'Dr. Tirthankar Patnaik',     affil: 'Chief Economist, National Stock Exchange of India',   img: 'patnaik' },
+  { role: 'Keynote Speaker', name: 'Mr. Debojyoti Dey',          affil: 'Vice President & Head of Research, Multi Commodity Exchange of India Ltd.', img: 'dey' },
+];
+const VALEDICTORY = [
+  { role: 'Chief Guest',     name: 'Prof. Bhagirathi Panda',     affil: 'Director, Bandhan School of Business; Former Honorary Director, ICSSR-NERC', img: 'panda', lead: true },
+  { role: 'Keynote Speaker', name: 'Dr. Sarat Chandra Dhal',     affil: 'Adviser & Chief General Manager, DEPR, Reserve Bank of India, Mumbai', img: 'dhal' },
+  { role: 'Keynote Speaker', name: 'Prof. Surender Singh Mor',   affil: 'Bhagat Phool Singh Mahila Vishwavidyalaya (BPSMV), Sonipat, Haryana', img: 'mor' },
+];
+
+const RSVP = ['Dr. Naresh Chandra Sahu', 'Dr. Akshaya Kumar Rath', 'Dr. Avishek Bhandari', 'Dr. Sayel Basel'];
+const RSVP_PHONES = ['+91 79780 14796', '+91 82503 62496'];
 
 const ORGANISERS = [
   { role: 'Chief Patron',       name: 'Prof. Shreepad Karmalkar', affil: 'Director, IIT Bhubaneswar' },
@@ -33,18 +51,20 @@ const PARTNERS = [
   { name: 'School of HSSM',                                     role: 'Organiser' },
   { name: 'National Stock Exchange (NSE)',                      role: 'Collaborator' },
   { name: 'Society for Sustainable Finance & Economics (SSFE)', role: 'Collaborator' },
+  { name: 'Multi Commodity Exchange of India (MCX)',            role: 'Collaborator' },
+  { name: 'Birla Global University (BGU)',                      role: 'Collaborator' },
+  { name: 'ICSSR – Eastern Regional Centre',                    role: 'Collaborator' },
   { name: 'Research & Entrepreneurship Park (REP)',             role: 'Collaborator' },
 ];
 
-const daysUntil = (targetIso) => {
-  try {
-    const target = new Date(targetIso).getTime();
-    const now = Date.now();
-    const diff = Math.max(0, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
-    return diff;
-  } catch {
-    return null;
-  }
+// Conference status in IST: days to go before 4 Dec, "Day n of 3" during, "Concluded" after.
+const conferenceStatus = (now = Date.now()) => {
+  const start = Date.parse('2026-12-04T00:00:00+05:30');
+  const end   = Date.parse('2026-12-07T00:00:00+05:30');
+  const DAY = 864e5;
+  if (now < start) { const d = Math.ceil((start - now) / DAY); return { num: d, text: d === 1 ? 'day to go' : 'days to go' }; }
+  if (now < end)   return { num: `Day ${Math.floor((now - start) / DAY) + 1}`, text: 'of 3 · happening now' };
+  return { num: null, text: 'Concluded · thank you for joining us' };
 };
 
 const handleBrochure = (e) => { e.preventDefault(); openPdfViewer(); };
@@ -65,7 +85,7 @@ const ExternalIcon = () => (
 );
 
 export default function ConferenceICSF(){
-  const days = daysUntil('2026-12-04');
+  const status = conferenceStatus();
 
   return (
     <section id="icsf" className="conf-section" aria-label="ICSF 2026 Conference">
@@ -90,9 +110,12 @@ export default function ConferenceICSF(){
                 discussions and interactive workshops.
               </p>
               <div className="conf-cta">
-                <button className="btn btn-primary" onClick={handleBrochure}>
+                <button className="btn btn-primary" onClick={() => openInvitation('a-issue')}>
                   <BookIcon />
-                  <span>View brochure</span>
+                  <span>View the invitation</span>
+                </button>
+                <button className="btn btn-ghost" onClick={handleBrochure}>
+                  <span>Brochure</span>
                 </button>
                 <a
                   className="btn btn-ghost"
@@ -116,14 +139,15 @@ export default function ConferenceICSF(){
                 <strong>IIT Bhubaneswar</strong>
                 School of HSSM · Argul Campus<br />Odisha, India
               </div>
-              {days !== null && (
-                <div className="conf-countdown" aria-live="polite">
-                  <span className="num">{days}</span>
-                  <span>days to go</span>
-                </div>
-              )}
+              <div className="conf-countdown" aria-live="polite">
+                {status.num !== null && <span className="num">{status.num}</span>}
+                <span>{status.text}</span>
+              </div>
             </div>
           </div>
+
+          {/* --- The Invitation (three editions) ------------------------ */}
+          <InvitationShowcase />
 
           {/* --- About the Conference ----------------------------------- */}
           <div id="icsf-about" className="conf-sub-section reveal">
@@ -168,37 +192,29 @@ export default function ConferenceICSF(){
           {/* --- Eminent Speakers --------------------------------------- */}
           <div id="icsf-speakers" className="conf-sub-section reveal">
             <div className="conf-sub-eyebrow">03 · Eminent Speakers</div>
-            <h3 className="conf-sub-title">Voices from academia, industry &amp; policy.</h3>
+            <h3 className="conf-sub-title">Voices from academia, markets &amp; policy.</h3>
             <p className="conf-sub-lede">
-              The conference curates keynotes from leading scholars, central-bank economists,
-              asset-management practitioners and policy thinkers working at the frontier of
-              sustainable finance. The full speaker lineup is being finalised — register your
-              interest via the conference website to be among the first to receive updates.
+              The inaugural ceremony on 4 December and the valedictory session on 6 December
+              bring together leaders from the Reserve Bank of India, India&rsquo;s exchanges and
+              universities.
             </p>
-            <div className="tile-grid">
-              <div className="tile">
-                <div className="tile-label">Keynote</div>
-                <div className="tile-name">Academia</div>
-                <div className="tile-body">
-                  Thought-leaders from IITs, IIMs, global universities and policy schools.
+            {[['Inaugural ceremony · 04 Dec 2026', INAUGURAL], ['Valedictory session · 06 Dec 2026', VALEDICTORY]].map(([label, people]) => (
+              <div className="spk-group" key={label}>
+                <div className="spk-group-label">{label}</div>
+                <div className="spk-grid">
+                  {people.map(p => (
+                    <div className={`spk ${p.lead ? 'is-lead' : ''}`} key={p.name}>
+                      <img src={`/icsf/people/${p.img}.webp`} alt="" loading="lazy" decoding="async" />
+                      <div>
+                        <div className="spk-role">{p.role}</div>
+                        <div className="spk-name">{p.name}</div>
+                        <div className="spk-affil">{p.affil}</div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="tile">
-                <div className="tile-label">Keynote</div>
-                <div className="tile-name">Industry</div>
-                <div className="tile-body">
-                  Practitioners from asset management, banking, ESG rating agencies and
-                  market infrastructure.
-                </div>
-              </div>
-              <div className="tile">
-                <div className="tile-label">Keynote</div>
-                <div className="tile-name">Policy &amp; Regulation</div>
-                <div className="tile-body">
-                  Economists and regulators shaping India&rsquo;s sustainable-finance framework.
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* --- Themes ------------------------------------------------- */}
@@ -253,16 +269,14 @@ export default function ConferenceICSF(){
 
           {/* --- Important Dates ---------------------------------------- */}
           <div id="icsf-dates" className="conf-sub-section reveal">
-            <div className="conf-sub-eyebrow">06 · Important Dates</div>
-            <h3 className="conf-sub-title">A timeline to plan around.</h3>
+            <div className="conf-sub-eyebrow">06 · Programme at a Glance</div>
+            <h3 className="conf-sub-title">Three days at IIT Bhubaneswar.</h3>
             <p className="conf-sub-lede">
-              Confirmed dates for paper submission, notification and early-bird registration
-              will be published by the organising committee. The conference itself runs from
-              <strong style={{color:'var(--leaf-900)'}}> 04 to 06 December 2026</strong> at
-              IIT Bhubaneswar.
+              ICSF 2026 runs from <strong style={{color:'var(--leaf-900)'}}>04 to 06 December 2026</strong> at
+              IIT Bhubaneswar, Argul. Session-wise schedules are published on the conference website.
             </p>
             <div className="timeline">
-              {IMPORTANT_DATES.map((d) => (
+              {PROGRAMME.map((d) => (
                 <div key={d.label} className={`timeline-item ${d.major ? 'is-major' : ''}`}>
                   <div className="timeline-label">{d.label}</div>
                   <div className="timeline-date">{d.date}</div>
@@ -278,10 +292,9 @@ export default function ConferenceICSF(){
             <h3 className="conf-sub-title">Secure your seat at ICSF 2026.</h3>
             <div className="conf-two-col">
               <p className="conf-sub-lede" style={{marginTop:'.25rem'}}>
-                Registration is handled through the official conference portal. Delegate,
-                student and industry tiers will be announced along with early-bird windows.
-                Papers accepted for presentation require at least one author to register.
-                Visit the conference website to complete registration and view fee details.
+                Registration is handled through the official conference portal, which lists
+                the delegate, student and industry tiers and their fees. Papers accepted for
+                presentation require at least one author to register.
               </p>
               <div className="info-card">
                 <h4>Tiers at a glance</h4>
@@ -312,8 +325,9 @@ export default function ConferenceICSF(){
               The Best Paper Award recognises outstanding scholarly contributions to
               sustainable finance and circular-economy research. Eligible papers are
               evaluated by the Scientific Committee on originality, analytical rigour,
-              policy relevance and clarity. Winners are announced during the closing
-              plenary and receive a citation, certificate and publication consideration.
+              policy relevance and clarity. Winners are announced at the valedictory
+              session on 6 December 2026 and receive a citation, certificate and
+              publication consideration.
             </p>
           </div>
 
@@ -394,6 +408,17 @@ export default function ConferenceICSF(){
                 programme information, write to the organising team. For the most current
                 details — dates, fees and speaker updates — visit the conference website.
               </p>
+              <div style={{display:'grid', gap:'1rem'}}>
+              <div className="info-card">
+                <h4>RSVP for the ceremonies</h4>
+                <ul>
+                  {RSVP.map(n => <li key={n}>{n}</li>)}
+                  <li>{RSVP_PHONES.map((ph, i) => (
+                    <React.Fragment key={ph}>{i > 0 && ' · '}<a href={`tel:${ph.replace(/\s/g, '')}`} style={{color:'var(--leaf-700)', fontWeight:600}}>{ph}</a></React.Fragment>
+                  ))}</li>
+                  <li>Venue: IIT Bhubaneswar, Argul, Jatni, Odisha 752051</li>
+                </ul>
+              </div>
               <div className="info-card">
                 <h4>Get in touch</h4>
                 <ul>
@@ -403,10 +428,13 @@ export default function ConferenceICSF(){
                   <li>Host: School of HSSM, IIT Bhubaneswar</li>
                 </ul>
               </div>
+              </div>
             </div>
           </div>
 
         </div>
+        <InvitationEdgeTab />
+        <InvitationViewer />
       </section>
   );
 }

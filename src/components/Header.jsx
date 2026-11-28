@@ -48,12 +48,13 @@ const MAIN_LINKS = [
 ];
 
 const ICSF_SECTIONS = [
+  { num: '00', label: 'The Invitation',         href: '/icsf#icsf-invitation' },
   { num: '01', label: 'About the Conference',   href: '/icsf#icsf-about' },
   { num: '02', label: 'About IIT Bhubaneswar',   href: '/icsf#icsf-iitbbs' },
   { num: '03', label: 'Eminent Speakers',        href: '/icsf#icsf-speakers' },
   { num: '04', label: 'Themes',                  href: '/icsf#icsf-themes' },
   { num: '05', label: 'Call for Papers',         href: '/icsf#icsf-papers' },
-  { num: '06', label: 'Important Dates',         href: '/icsf#icsf-dates' },
+  { num: '06', label: 'Programme',               href: '/icsf#icsf-dates' },
   { num: '07', label: 'Registration',            href: '/icsf#icsf-registration' },
   { num: '08', label: 'Best Paper Award',        href: '/icsf#icsf-award' },
   { num: '09', label: 'Committees',              href: '/icsf#icsf-committees' },

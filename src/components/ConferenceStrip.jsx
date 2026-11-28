@@ -9,7 +9,7 @@ export default function ConferenceStrip(){
       <span>·</span>
       <span>04 – 06 Dec 2026 · IIT Bhubaneswar</span>
       <span>·</span>
-      <a href="/icsf">Explore &nbsp;→</a>
+      <a href="/icsf#icsf-invitation">View the invitation &nbsp;→</a>
     </div>
   );
 }

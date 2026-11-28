@@ -2516,3 +2516,171 @@ html, body{ overflow-x: clip }
   .hero-cta{ flex-direction: column; align-items: stretch }
   .hero-cta .btn{ justify-content: center }
 }
+
+/* ==========================================================================
+   ICSF 2026 · Invitation showcase, edge tab and sideways magazine viewer
+   ========================================================================== */
+.inv-cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-top: 2rem;
+}
+.inv-card{
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #fff 0%, var(--leaf-50) 100%);
+  border: 1px solid var(--hairline);
+  transition: transform .6s var(--ease-lux), box-shadow .6s var(--ease-lux), border-color .3s;
+}
+.inv-card:hover, .inv-card:focus-visible{ transform: translateY(-6px); box-shadow: var(--shadow-3); border-color: var(--leaf-300) }
+.inv-card:focus-visible{ outline: 2px solid var(--leaf-600); outline-offset: 3px }
+.inv-stack{ position: relative; display: block; aspect-ratio: 794 / 1123; width: 62%; margin: .5rem auto 0 }
+.inv-sheet{
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 3px;
+  box-shadow: 0 14px 30px rgba(11,43,31,.18), 0 2px 5px rgba(11,43,31,.12);
+  transition: transform .8s var(--ease-lux);
+  transform-origin: 50% 100%;
+}
+.inv-sheet.s3{ transform: translate(14%, 2%) rotate(5deg) scale(.94) }
+.inv-sheet.s2{ transform: translate(7%, 1%) rotate(2.5deg) scale(.97) }
+.inv-sheet.s1{ transform: none }
+.inv-card:hover .inv-sheet.s3, .inv-card:focus-visible .inv-sheet.s3{ transform: translate(46%, -2%) rotate(9deg) scale(.92) }
+.inv-card:hover .inv-sheet.s2, .inv-card:focus-visible .inv-sheet.s2{ transform: translate(23%, -1%) rotate(4.5deg) scale(.96) }
+.inv-card:hover .inv-sheet.s1, .inv-card:focus-visible .inv-sheet.s1{ transform: translate(-10%, 0) rotate(-3deg) }
+.inv-card-meta{ display: flex; flex-direction: column; gap: .3rem }
+.inv-card-tag{ font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #9a7426 }
+.inv-card-name{ font-family: "Playfair Display", serif; font-size: 1.6rem; line-height: 1.1; color: var(--leaf-900) }
+.inv-card-open{ display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; color: var(--leaf-700); margin-top: .35rem }
+.inv-card-open .btn-arrow{ transition: transform .5s var(--ease-lux) }
+.inv-card:hover .inv-card-open .btn-arrow{ transform: translateX(5px) }
+
+/* edge tab: rests mostly off-screen, slides out on hover */
+.inv-edge{
+  all: unset; box-sizing: border-box; cursor: pointer;
+  position: fixed; right: 0; top: 50%; z-index: 60;
+  display: flex; align-items: center; gap: .85rem;
+  padding: .7rem 1.1rem .7rem .7rem;
+  background: var(--leaf-900); color: #f4f0e6;
+  border-radius: 14px 0 0 14px;
+  box-shadow: -10px 16px 40px rgba(11,43,31,.28);
+  transform: translate(calc(100% - 3.1rem), -50%);
+  transition: transform .7s var(--ease-lux), opacity .4s;
+}
+.inv-edge:hover, .inv-edge:focus-visible{ transform: translate(0, -50%) }
+.inv-edge:focus-visible{ outline: 2px solid var(--gold-soft); outline-offset: 2px }
+.inv-edge.is-hidden{ opacity: 0; pointer-events: none }
+.inv-edge img{ width: 1.75rem; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(212,175,55,.6) }
+.inv-edge-label{ font-family: "Playfair Display", serif; font-size: 1.05rem; white-space: nowrap }
+.inv-edge-more{ font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); white-space: nowrap }
+.inv-edge::before{
+  content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 2px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+}
+
+/* full-screen sideways viewer */
+.inv-viewer{
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; grid-template-rows: auto 1fr auto;
+  background: radial-gradient(120% 90% at 50% 0%, #12372a 0%, #0b2b1f 40%, #06140f 100%);
+  color: #f4f0e6;
+  animation: invFade .6s var(--ease-lux) both;
+}
+@keyframes invFade{ from{ opacity: 0 } to{ opacity: 1 } }
+.inv-bar{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 3vw, 2.25rem); border-bottom: 1px solid rgba(212,175,55,.18) }
+.inv-bar-title{ font-family: "Playfair Display", serif; font-size: 1.15rem; white-space: nowrap }
+.inv-bar-title span{ font-family: Inter, sans-serif; font-size: .68rem; letter-spacing: .22em; color: var(--gold-soft); font-weight: 600; margin-right: .6rem }
+.inv-bar-eds{ display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center }
+.inv-bar-eds button{
+  all: unset; cursor: pointer; font-size: .8rem; padding: .45rem .9rem; border-radius: 99px;
+  color: rgba(244,240,230,.7); border: 1px solid rgba(244,240,230,.14); transition: all .35s var(--ease-soft);
+}
+.inv-bar-eds button b{ color: var(--gold-soft); margin-right: .25rem }
+.inv-bar-eds button:hover{ color: #fff; border-color: rgba(212,175,55,.5) }
+.inv-bar-eds button.on{ background: #f4f0e6; color: var(--leaf-900); border-color: #f4f0e6 }
+.inv-bar-eds button.on b{ color: #9a7426 }
+.inv-bar-eds button:focus-visible{ outline: 2px solid var(--gold-soft); outline-offset: 2px }
+.inv-bar-right{ display: flex; align-items: center; gap: 1rem }
+.inv-count{ font-size: .8rem; letter-spacing: .12em; color: rgba(244,240,230,.6) }
+.inv-close{ all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(244,240,230,.2); transition: all .3s }
+.inv-close:hover, .inv-close:focus-visible{ background: #f4f0e6; color: var(--leaf-900) }
+
+.inv-track{
+  display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  padding: 2vh calc(50vw - min(31vh, 40vw)); scrollbar-width: none;
+}
+.inv-track::-webkit-scrollbar{ display: none }
+.inv-slide{
+  flex: 0 0 auto; scroll-snap-align: center; margin: 0;
+  opacity: .38; transform: scale(.9);
+  transition: opacity .9s var(--ease-lux), transform .9s var(--ease-lux);
+}
+.inv-slide.is-in{ opacity: 1; transform: none }
+.inv-page img{
+  display: block; height: min(74vh, calc(80vw * 1123 / 794)); width: auto; aspect-ratio: 794 / 1123;
+  box-shadow: 0 40px 80px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.3); user-select: none; background: #1a3a2d;
+}
+.inv-page figcaption{ margin-top: 1rem; font-size: .78rem; letter-spacing: .08em; color: rgba(244,240,230,.6); text-align: center }
+.inv-page figcaption b{ color: var(--gold-soft); font-weight: 600; margin-right: .4rem; letter-spacing: .16em }
+.inv-title{
+  width: min(52vh, 78vw); height: min(74vh, calc(78vw * 1123 / 794)); padding: clamp(1.5rem, 4vh, 3rem);
+  display: flex; flex-direction: column; justify-content: center;
+  border: 1px solid rgba(212,175,55,.35); position: relative;
+}
+.inv-title::before{ content: ''; position: absolute; inset: 8px; border: 1px solid rgba(212,175,55,.12); pointer-events: none }
+.inv-title-k{ font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600 }
+.inv-title-letter{ font-family: "Playfair Display", serif; font-size: clamp(5rem, 16vh, 9rem); line-height: .9; color: var(--tone); margin-top: .5rem;
+  -webkit-text-stroke: 1px rgba(212,175,55,.6) }
+.inv-title h2{ font-family: "Playfair Display", serif; font-weight: 400; font-size: clamp(1.8rem, 4.5vh, 2.6rem); line-height: 1.05; margin-top: .75rem }
+.inv-title-kind{ font-family: "Playfair Display", serif; font-style: italic; color: var(--gold-soft); margin-top: .35rem }
+.inv-title-blurb{ font-size: .92rem; line-height: 1.65; color: rgba(244,240,230,.72); margin-top: 1rem; max-width: 34ch }
+.inv-dl{ display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem }
+.inv-dl a{ font-size: .76rem; font-weight: 600; text-decoration: none; color: #f4f0e6; padding: .5rem .8rem; border-radius: 99px; border: 1px solid rgba(244,240,230,.22); transition: all .3s }
+.inv-dl a:first-child{ background: var(--gold-soft); color: var(--leaf-900); border-color: var(--gold-soft) }
+.inv-dl a:hover, .inv-dl a:focus-visible{ background: #f4f0e6; color: var(--leaf-900); border-color: #f4f0e6 }
+
+.inv-foot{ display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: .9rem clamp(1rem, 3vw, 2.25rem) 1.2rem }
+.inv-nav{ all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(244,240,230,.2); transition: all .3s }
+.inv-nav:hover:not(:disabled), .inv-nav:focus-visible{ background: #f4f0e6; color: var(--leaf-900) }
+.inv-nav:disabled{ opacity: .25; cursor: default }
+.inv-progress{ height: 2px; background: rgba(244,240,230,.12); border-radius: 2px; overflow: hidden }
+.inv-progress span{ display: block; height: 100%; background: linear-gradient(90deg, var(--leaf-500), var(--gold-soft)); transform-origin: 0 50%; transition: transform .6s var(--ease-lux) }
+.inv-hint{ grid-column: 1 / -1; text-align: center; font-size: .72rem; letter-spacing: .14em; color: rgba(244,240,230,.4); margin-top: -.2rem }
+
+@media (max-width: 720px){
+  .inv-bar{ flex-wrap: wrap }
+  .inv-bar-eds{ order: 3; width: 100%; justify-content: flex-start }
+  .inv-edge{ top: auto; bottom: 1rem; transform: translate(calc(100% - 3.1rem), 0) }
+  .inv-edge:hover, .inv-edge:focus-visible{ transform: none }
+  .inv-track{ padding-inline: 8vw }
+  .inv-title{ height: auto; min-height: min(74vh, calc(78vw * 1123 / 794)) }
+}
+@media (prefers-reduced-motion: reduce){
+  .inv-sheet, .inv-card, .inv-edge, .inv-slide{ transition: none }
+  .inv-track{ scroll-behavior: auto }
+  .inv-viewer{ animation: none }
+}
+
+/* speakers (ICSF 2026 guests) */
+.spk-group{ margin-top: 1.75rem }
+.spk-group-label{ display: flex; align-items: center; gap: .9rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: #9a7426 }
+.spk-group-label::after{ content: ''; flex: 1; height: 1px; background: var(--hairline-strong) }
+.spk-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem }
+.spk{
+  display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: center;
+  padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--hairline); border-radius: 16px;
+  transition: transform .45s var(--ease-lux), box-shadow .45s var(--ease-lux), border-color .25s;
+}
+.spk:hover{ transform: translateY(-4px); box-shadow: var(--shadow-2); border-color: var(--leaf-300) }
+.spk img{ width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold) }
+.spk-role{ font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--leaf-700) }
+.spk-name{ font-family: "Playfair Display", serif; font-size: 1.08rem; line-height: 1.2; color: var(--leaf-900); margin-top: .2rem }
+.spk-affil{ font-size: .82rem; line-height: 1.45; color: var(--ink-70); margin-top: .2rem }
+.spk.is-lead{ grid-column: span 2; grid-template-columns: 96px 1fr; background: linear-gradient(135deg, #fff 0%, var(--leaf-50) 100%) }
+.spk.is-lead img{ width: 96px; height: 96px }
+.spk.is-lead .spk-name{ font-size: 1.35rem }
+@media (max-width: 560px){ .spk.is-lead{ grid-column: auto } }
