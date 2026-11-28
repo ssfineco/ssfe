@@ -70,14 +70,21 @@ export default function Contact(){
 
           <form
             className="form reveal reveal-delay-2"
-            onSubmit={(e)=>{ e.preventDefault(); alert('Thanks — we will get back to you.'); }}
+            onSubmit={(e)=>{
+              // No backend: hand the message to the visitor's own mail app, addressed to SSFE.
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              const name = String(f.get('name') || '').trim();
+              const body = `${String(f.get('message') || '').trim()}\n\n— ${name}\n${String(f.get('email') || '').trim()}`;
+              window.location.href = `mailto:ssfineco@gmail.com?subject=${encodeURIComponent(`Website enquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
+            }}
           >
-            <input placeholder="Full name" required aria-label="Full name" />
-            <input placeholder="Email" required type="email" aria-label="Email" />
-            <textarea placeholder="Your message" rows="5" aria-label="Message" />
+            <input name="name" placeholder="Full name" required aria-label="Full name" autoComplete="name" />
+            <input name="email" placeholder="Email" required type="email" aria-label="Email" autoComplete="email" />
+            <textarea name="message" placeholder="Your message" rows="5" aria-label="Message" required />
             <div className="form-row">
               <button className="btn btn-primary" type="submit">
-                <span>Send message</span>
+                <span>Send via email</span>
                 <span className="btn-arrow" aria-hidden="true"></span>
               </button>
               <button

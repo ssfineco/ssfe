@@ -18,6 +18,7 @@ import Refund from './components/legal/Refund';
 import Accessibility from './components/legal/Accessibility';
 import NotFound from './components/NotFound';
 import { useRoute } from './router';
+import { PAGES, SITE } from '../seo.pages.js';
 import './index.css';
 
 const LANDING_ROUTE = '/';
@@ -66,8 +67,18 @@ export default function App(){
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Loader plays when entering /icsf (either via navigation or direct load).
+  // It plays once per browser session, and never for visitors who prefer reduced motion,
+  // so people arriving from a shared link reach the content straight away on later visits.
+  const loaderAllowed = () => {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      if (sessionStorage.getItem('icsf-loader-seen')) return false;
+      sessionStorage.setItem('icsf-loader-seen', '1');
+    } catch { /* storage blocked: still play */ }
+    return true;
+  };
   const [icsfLoading, setIcsfLoading] = useState(() =>
-    typeof window !== 'undefined' && window.location.pathname === ICSF_ROUTE
+    typeof window !== 'undefined' && window.location.pathname === ICSF_ROUTE && loaderAllowed()
   );
   const prevPathRef = useRef(path);
 
@@ -75,7 +86,7 @@ export default function App(){
 
   useEffect(() => {
     const onPop = () => {
-      if (window.location.pathname === ICSF_ROUTE && prevPathRef.current !== ICSF_ROUTE) {
+      if (window.location.pathname === ICSF_ROUTE && prevPathRef.current !== ICSF_ROUTE && loaderAllowed()) {
         setIcsfLoading(true);
       }
     };
@@ -115,7 +126,7 @@ export default function App(){
       e.preventDefault();
 
       const targetPath = href.split('#')[0] || '/';
-      if (targetPath === ICSF_ROUTE && window.location.pathname !== ICSF_ROUTE) {
+      if (targetPath === ICSF_ROUTE && window.location.pathname !== ICSF_ROUTE && loaderAllowed()) {
         setIcsfLoading(true);
       }
       navigate(href);
@@ -134,6 +145,23 @@ export default function App(){
       }, 200);
     }
   }, []);
+
+  // Keep <head> in step with client-side navigation (pre-rendered HTML covers first load)
+  useEffect(() => {
+    const page = PAGES.find(p => p.path === path);
+    const setMeta = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    let robots = document.querySelector('meta[name="robots"]');
+    if (page) {
+      document.title = page.title;
+      setMeta('meta[name="description"]', 'content', page.description);
+      setMeta('link[rel="canonical"]', 'href', `${SITE}${page.path}`);
+      if (robots) robots.remove();
+    } else {
+      document.title = 'Page not found · SSFE';
+      if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots); }
+      robots.content = 'noindex';
+    }
+  }, [path]);
 
   // Decide which page body to render
   let body;
