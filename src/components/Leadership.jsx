@@ -19,9 +19,9 @@ export default function Leadership(){
         <div className="grid-auto">
           <div className="reveal reveal-delay-1"><Person name="Prof. Bhagirath Panda" role="President"/></div>
           <div className="reveal reveal-delay-1"><Person name="Dr. Purna Chandra Parida" role="Vice President"/></div>
-          <div className="reveal reveal-delay-2"><Person name="Dr. Naresh Chandra Sahu" role="Secretary"/></div>
-          <div className="reveal reveal-delay-2"><Person name="Dr. Avishek Bhandari" role="Joint Secretary"/></div>
-          <div className="reveal reveal-delay-3"><Person name="Dr. Sayel Basel" role="Treasurer"/></div>
+          <div className="reveal reveal-delay-2"><Person name="Dr. Naresh Chandra Sahu" role="Secretary" img="/icsf/people/sahu.webp"/></div>
+          <div className="reveal reveal-delay-2"><Person name="Dr. Avishek Bhandari" role="Joint Secretary" img="/icsf/people/bhandari.webp"/></div>
+          <div className="reveal reveal-delay-3"><Person name="Dr. Sayel Basel" role="Treasurer" img="/icsf/people/basel.webp"/></div>
 
           <article className="card reveal reveal-delay-3">
             <div className="card-kicker">Executive Members</div>

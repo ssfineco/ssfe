@@ -2684,3 +2684,10 @@ html, body{ overflow-x: clip }
 .spk.is-lead img{ width: 96px; height: 96px }
 .spk.is-lead .spk-name{ font-size: 1.35rem }
 @media (max-width: 560px){ .spk.is-lead{ grid-column: auto } }
+.spk-mono{
+  width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--leaf-600), var(--leaf-900)); color: #ecd28a;
+  font-family: "Playfair Display", serif; font-size: 1.5rem; letter-spacing: .04em;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold)
+}
+.person-photo{ object-fit: cover; object-position: 50% 15%; padding: 0; background: var(--leaf-50); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold) }

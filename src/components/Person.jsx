@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Person({ name, role }) {
+export default function Person({ name, role, img }) {
   const initials = name
     .replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/i, '')
     .split(' ')
@@ -10,7 +10,9 @@ export default function Person({ name, role }) {
 
   return (
     <div className="person">
-      <div className="person-avatar" aria-hidden="true">{initials}</div>
+      {img
+        ? <img className="person-avatar person-photo" src={img} alt="" loading="lazy" decoding="async" />
+        : <div className="person-avatar" aria-hidden="true">{initials}</div>}
       <div>
         <div className="person-name">{name}</div>
         <div className="person-role">{role}</div>

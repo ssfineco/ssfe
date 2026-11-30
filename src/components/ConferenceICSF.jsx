@@ -39,12 +39,29 @@ const RSVP = ['Dr. Naresh Chandra Sahu', 'Dr. Akshaya Kumar Rath', 'Dr. Avishek 
 const RSVP_PHONES = ['+91 79780 14796', '+91 82503 62496'];
 
 const ORGANISERS = [
-  { role: 'Chief Patron',       name: 'Prof. Shreepad Karmalkar', affil: 'Director, IIT Bhubaneswar' },
-  { role: 'Conference Convener', name: 'Dr. Naresh Chandra Sahu',  affil: 'Associate Professor, IIT Bhubaneswar' },
+  { role: 'Chief Patron',        name: 'Prof. Shreepad Karmalkar', affil: 'Director, IIT Bhubaneswar',            img: 'karmalkar', lead: true },
+  { role: 'Conference Convener', name: 'Dr. Naresh Chandra Sahu',  affil: 'Associate Professor, IIT Bhubaneswar', img: 'sahu' },
   { role: 'Conference Convener', name: 'Dr. Akshaya Kumar Rath',   affil: 'Associate Professor, IIT Bhubaneswar' },
-  { role: 'Co-Convener',         name: 'Dr. Avishek Bhandari',     affil: 'Assistant Professor, IIT Bhubaneswar' },
-  { role: 'Co-Convener',         name: 'Dr. Sayel Basel',          affil: 'Assistant Professor, IIT Bhubaneswar' },
+  { role: 'Co-Convener',         name: 'Dr. Avishek Bhandari',     affil: 'Assistant Professor, IIT Bhubaneswar', img: 'bhandari' },
+  { role: 'Co-Convener',         name: 'Dr. Sayel Basel',          affil: 'Assistant Professor, IIT Bhubaneswar', img: 'basel' },
 ];
+
+// Portrait card shared by the guest list and the committee; a monogram stands in when no photo is on file.
+const initials = (name) => name.replace(/^(Dr|Prof|Mr|Ms|Mrs)\.?\s+/i, '').split(/\s+/).filter(w => w.length > 1).slice(0, 2).map(w => w[0]).join('');
+function PersonCard({ p }){
+  return (
+    <div className={`spk ${p.lead ? 'is-lead' : ''}`}>
+      {p.img
+        ? <img src={`/icsf/people/${p.img}.webp`} alt="" loading="lazy" decoding="async" />
+        : <span className="spk-mono" aria-hidden="true">{initials(p.name)}</span>}
+      <div>
+        <div className="spk-role">{p.role}</div>
+        <div className="spk-name">{p.name}</div>
+        <div className="spk-affil">{p.affil}</div>
+      </div>
+    </div>
+  );
+}
 
 const PARTNERS = [
   { name: 'IIT Bhubaneswar',                                    role: 'Host Institute' },
@@ -202,16 +219,7 @@ export default function ConferenceICSF(){
               <div className="spk-group" key={label}>
                 <div className="spk-group-label">{label}</div>
                 <div className="spk-grid">
-                  {people.map(p => (
-                    <div className={`spk ${p.lead ? 'is-lead' : ''}`} key={p.name}>
-                      <img src={`/icsf/people/${p.img}.webp`} alt="" loading="lazy" decoding="async" />
-                      <div>
-                        <div className="spk-role">{p.role}</div>
-                        <div className="spk-name">{p.name}</div>
-                        <div className="spk-affil">{p.affil}</div>
-                      </div>
-                    </div>
-                  ))}
+                  {people.map(p => <PersonCard p={p} key={p.name} />)}
                 </div>
               </div>
             ))}
@@ -340,14 +348,8 @@ export default function ConferenceICSF(){
               from IITs, IIMs, central universities and policy institutes curates the
               conference programme. The full list is available on the conference website.
             </p>
-            <div className="tile-grid">
-              {ORGANISERS.map(p => (
-                <div className="tile" key={p.name}>
-                  <div className="tile-label">{p.role}</div>
-                  <div className="tile-name">{p.name}</div>
-                  <div className="tile-body">{p.affil}</div>
-                </div>
-              ))}
+            <div className="spk-grid">
+              {ORGANISERS.map(p => <PersonCard p={p} key={p.name} />)}
             </div>
           </div>
 
