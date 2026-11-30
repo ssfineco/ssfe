@@ -40,10 +40,10 @@ const RSVP_PHONES = ['+91 79780 14796', '+91 82503 62496'];
 
 const ORGANISERS = [
   { role: 'Chief Patron',        name: 'Prof. Shreepad Karmalkar', affil: 'Director, IIT Bhubaneswar',            img: 'karmalkar', lead: true },
-  { role: 'Conference Convener', name: 'Dr. Naresh Chandra Sahu',  affil: 'Associate Professor, IIT Bhubaneswar', img: 'sahu' },
-  { role: 'Conference Convener', name: 'Dr. Akshaya Kumar Rath',   affil: 'Associate Professor, IIT Bhubaneswar' },
+  { role: 'Conference Convener', name: 'Dr. Naresh Chandra Sahu',  affil: 'Associate Professor, IIT Bhubaneswar', img: 'sahu', tag: 'Secretary, SSFE', lead: true },
+  { role: 'Conference Convener', name: 'Dr. Akshaya Kumar Rath',   affil: 'Associate Professor, IIT Bhubaneswar', img: 'rath' },
   { role: 'Co-Convener',         name: 'Dr. Avishek Bhandari',     affil: 'Assistant Professor, IIT Bhubaneswar', img: 'bhandari' },
-  { role: 'Co-Convener',         name: 'Dr. Sayel Basel',          affil: 'Assistant Professor, IIT Bhubaneswar', img: 'basel' },
+  { role: 'Co-Convener',         name: 'Dr. Sayel Basel',          affil: 'Assistant Professor, IIT Bhubaneswar', img: 'basel', tag: 'Treasurer, SSFE' },
 ];
 
 // Portrait card shared by the guest list and the committee; a monogram stands in when no photo is on file.
@@ -58,6 +58,7 @@ function PersonCard({ p }){
         <div className="spk-role">{p.role}</div>
         <div className="spk-name">{p.name}</div>
         <div className="spk-affil">{p.affil}</div>
+        {p.tag && <div className="spk-tag">{p.tag}</div>}
       </div>
     </div>
   );

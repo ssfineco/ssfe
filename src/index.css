@@ -2690,4 +2690,6 @@ html, body{ overflow-x: clip }
   font-family: "Playfair Display", serif; font-size: 1.5rem; letter-spacing: .04em;
   box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--gold)
 }
+.spk-tag{ display: inline-block; margin-top: .55rem; padding: .28rem .7rem; border-radius: 999px; font-size: .68rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: #6f5418; background: linear-gradient(135deg, #fbf3dc, #f1dfae); box-shadow: inset 0 0 0 1px rgba(201,162,74,.55) }
 .person-photo{ object-fit: cover; object-position: 50% 15%; padding: 0; background: var(--leaf-50); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--gold) }
