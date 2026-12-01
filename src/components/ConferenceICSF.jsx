@@ -42,8 +42,8 @@ const ORGANISERS = [
   { role: 'Chief Patron',        name: 'Prof. Shreepad Karmalkar', affil: 'Director, IIT Bhubaneswar',            img: 'karmalkar', lead: true },
   { role: 'Conference Convener', name: 'Dr. Naresh Chandra Sahu',  affil: 'Associate Professor, IIT Bhubaneswar', img: 'sahu', tag: 'Secretary, SSFE', lead: true },
   { role: 'Conference Convener', name: 'Dr. Akshaya Kumar Rath',   affil: 'Associate Professor, IIT Bhubaneswar', img: 'rath' },
-  { role: 'Co-Convener',         name: 'Dr. Avishek Bhandari',     affil: 'Assistant Professor, IIT Bhubaneswar', img: 'bhandari', tag: 'Joint Secretary, SSFE' },
   { role: 'Co-Convener',         name: 'Dr. Sayel Basel',          affil: 'Assistant Professor, IIT Bhubaneswar', img: 'basel', tag: 'Treasurer, SSFE' },
+  { role: 'Co-Convener',         name: 'Dr. Avishek Bhandari',     affil: 'Assistant Professor, IIT Bhubaneswar', img: 'bhandari', tag: 'Joint Secretary, SSFE' },
 ];
 
 // Portrait card shared by the guest list and the committee; a monogram stands in when no photo is on file.
